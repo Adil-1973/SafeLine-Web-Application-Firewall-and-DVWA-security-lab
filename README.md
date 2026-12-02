@@ -127,7 +127,6 @@ A WAF is a defense-in-depth control, not a replacement for secure application de
 Linux administration, container deployment, reverse proxy architecture, web application security, access control, OWASP attack detection, security log analysis and defensive troubleshooting.
 
 
-```
 
 ## References
 
