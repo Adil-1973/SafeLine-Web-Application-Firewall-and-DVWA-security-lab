@@ -90,12 +90,12 @@ Only test the isolated application. Use legitimate requests as a baseline before
 | Test | Expected outcome | Status |
 |---|---|---|
 | Legitimate HTTP traffic | Application accessible through WAF | To verify |
-| SQL injection detection | Suspicious test input detected/blocked | Not documented |
-| XSS detection | Suspicious test input detected/blocked | Not documented |
-| Rate limiting | Configured threshold triggers restriction | Not documented |
-| HTTP header spoofing | Untrusted forwarding header does not determine client identity | Not documented |
-| IP blacklist | Matching client request denied | Troubleshooting |
-| IP whitelist | Intended exception behaves as configured | Not documented |
+| SQL injection detection | Suspicious test input detected/blocked | Blcoked |
+| XSS detection | Suspicious test input detected/blocked | Logs detected |
+| Rate limiting | Configured threshold triggers restriction |Logs detected |
+| HTTP header spoofing | Untrusted forwarding header does not determine client identity | Logs detected|
+| IP blacklist | Matching client request denied | specific ip address blocked |
+| IP whitelist | Intended exception behaves as configured | Logs detected|
 | Backend isolation | Direct client access to DVWA unavailable | To verify |
 | Event analysis | Relevant security event recorded | To verify |
 
@@ -126,20 +126,7 @@ A WAF is a defense-in-depth control, not a replacement for secure application de
 
 Linux administration, container deployment, reverse proxy architecture, web application security, access control, OWASP attack detection, security log analysis and defensive troubleshooting.
 
-## Repository structure
 
-```text
-SafeLine-WAF-Lab/
-├── README.md
-├── architecture/
-│   ├── network-diagram.png
-│   ├── network-diagram.svg
-│   └── network-diagram.dot
-├── screenshots/
-│   └── README.md
-├── reports/
-│   └── test-results.md
-└── .gitignore
 ```
 
 ## References
