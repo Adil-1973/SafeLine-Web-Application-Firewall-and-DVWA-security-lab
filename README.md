@@ -17,7 +17,7 @@ The diagram represents the intended architecture, not a verified network capture
 | Component | Role | Address / port |
 |---|---|---|
 | Kali Linux | Authorized test client | 192.168.56.101 (verify) |
-| Ubuntu server | Docker host | 192.168.56.10 (example) |
+| Ubuntu server | Docker host | 192.168.56.108 (example) |
 | SafeLine | Protected application listener | dvwa.lab:8080 (example) |
 | SafeLine management | Administration | HTTPS :9443 |
 | DVWA | Private application backend | 127.0.0.1:4280 (proposed) |
