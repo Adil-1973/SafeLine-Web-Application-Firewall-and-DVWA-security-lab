@@ -1,0 +1,20 @@
+digraph Lab {
+ graph [rankdir=TB,bgcolor="white",pad="0.35",nodesep="0.45",ranksep="0.55",fontname="DejaVu Sans",label="SafeLine WAF | Isolated security lab",labelloc=t,fontsize=23];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#94a3b8",fillcolor="#f1f5f9",margin="0.22,0.15"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569",fontcolor="#334155"];
+ kali [label="Kali Linux\nTest client · 192.168.56.101"];
+ subgraph cluster_host {label="Ubuntu server VM · isolated host-only network"; color="#94a3b8"; style=rounded; fontname="DejaVu Sans"; fontsize=13;
+ admin [label="SafeLine management\nHTTPS :9443",fillcolor="#f1f5f9"];
+ waf [label="SafeLine WAF (Docker)\nReverse proxy · inspection · rate limiting\nIP access control · event logging",fillcolor="#dbeafe",color="#2563eb"];
+ dvwa [label="DVWA (Docker)\nPrivate backend · :4280",fillcolor="#dcfce7",color="#16a34a"];
+ db [label="MariaDB (Docker)\nPrivate database network",shape=cylinder];
+ denied [label="Denied requests\nSecurity event / block response",fillcolor="#fee2e2",color="#dc2626"];
+ {rank=same; admin; waf;}
+ {rank=same; denied; dvwa;}
+ waf -> dvwa [label="Allowed HTTP requests",color="#16a34a"];
+ waf -> denied [label="Matched deny policy",color="#dc2626"];
+ dvwa -> db [label="SQL queries"];
+ }
+ kali -> waf [label="HTTP :8080 (example)\nHTTPS if configured"];
+ kali -> admin [label="Administration only",style=dashed];
+}
